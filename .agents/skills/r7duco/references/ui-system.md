@@ -40,8 +40,8 @@ Inline SVGs **never** hardcode `#f5f5f5` or `#bf4520`. They inherit directly fro
 
 ## 3. Layout & Ergonomics
 
-- **17px Root Scale:** `html { font-size: 17px; }` renders comfortable typography at 100% browser zoom with zero horizontal overflow (`overflow-x: clip`).
-- **Single-Column Reading Flow (with Targeted 2-Column Contrasts):** Use `max-width: 1120px` for Master Notes / Learning Pages (or `1360px` for wide Roadmaps), keeping prose (`p`, `li`) at `max-width: 72ch`. Stack primary note cards, diagrams, and multi-column tables vertically; use 2-column grids only for side-by-side code contrasts or compact cheat-sheet pairs.
+- **18px Root Scale:** `html { font-size: 18px; }` renders comfortable typography at 100% browser zoom with zero horizontal overflow (`overflow-x: clip`).
+- **Single-Column Reading Flow (with Targeted 2-Column Contrasts):** Use `max-width: 1360px` outer container width, keeping prose (`p`, `li`) at `max-width: 72ch`. Stack primary note cards, diagrams, and multi-column tables vertically; use 2-column grids only for side-by-side code contrasts or compact cheat-sheet pairs.
 - **Full-Width Diagram Wrapper (`.diagram-card`):** Wraps `.diagram-frame` inside a `20%` surface card (`var(--card)`) with `1px solid var(--border)` and `12px` radius, scaling the SVG to `width: 100%; height: auto;` on `var(--bg)` with a crisp `figcaption` below.
 
 ---

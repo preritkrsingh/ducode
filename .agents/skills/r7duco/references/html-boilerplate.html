@@ -75,7 +75,7 @@
     [data-theme="dark"][data-palette="twilightThyme"] { --bg: #16151A; --card: #201E26; --muted: #282530; --fg: #EAE8F0; --fg-muted: #9B96A8; --border: #312E3A; --border-strong: #423E4E; --accent: #A68FD9; --accent-tint: rgba(166, 143, 217, 0.12); --link: #A68FD9; --cue-insight-fg: #89B4FA; }
 
     html {
-      font-size: 17px; scroll-behavior: smooth; scroll-padding-top: 80px;
+      font-size: 18px; scroll-behavior: smooth; scroll-padding-top: 80px;
       overflow-x: clip; scrollbar-width: thin; scrollbar-color: var(--border-strong) var(--bg);
     }
     * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
@@ -297,15 +297,6 @@
 
     <section id="recall">
       <h2>6. Active Recall &amp; Quiz</h2>
-      <div class="deck-toolbar">
-        <span class="mastery-stat" id="masteryStat">0 / 0 mastered</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" id="shuffleBtn" type="button">Shuffle (Interleave)</button>
-          <button class="btn" id="exportTsvBtn" type="button">Copy Anki TSV</button>
-          <button class="btn" id="exportBtn" type="button">Copy Markdown</button>
-          <button class="btn" id="resetBtn" type="button">Reset</button>
-        </div>
-      </div>
       <div id="deckList"></div>
     </section>
 

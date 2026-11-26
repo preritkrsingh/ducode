@@ -15,7 +15,7 @@ Use this reference when building **Master Notes** HTML pages (comprehensive, exa
   - **Layer 2:** Bolded key rules inside each note card.
   - **Layer 3:** Collapsible `<details>` for deep edge cases, proofs, and derivations.
 - **Evergreen Concept Organization:** Group by *mental model, comparison, and failure mode*—never chronological lecture order.
-- **Single-Column Reading Flow:** Render Executive Summary, Diagrams, Cornell Note Cards, Tables, and Flashcards in a clean **single-column stack** (`max-width: 1120px`, prose `72ch`) so dense notes read naturally top-to-bottom. Reserve 2-column grids strictly for `Naive vs. Idiomatic` code contrasts or compact 2-part cheat-sheet summaries—never force the entire notes page into 2 columns.
+- **Single-Column Reading Flow:** Render Executive Summary, Diagrams, Cornell Note Cards, Tables, and Flashcards in a clean **single-column stack** (`max-width: 1360px`, prose `72ch`) so dense notes read naturally top-to-bottom. Reserve 2-column grids strictly for `Naive vs. Idiomatic` code contrasts or compact 2-part cheat-sheet summaries—never force the entire notes page into 2 columns.
 
 ---
 
@@ -32,4 +32,4 @@ Use this reference when building **Master Notes** HTML pages (comprehensive, exa
 5. **Contrastive & Formula Tables (`#tables`):**
    - Side-by-side comparison, decision matrix, and gotchas tables.
 6. **Active Recall Deck & Printable Cheat Sheet (`#recall`, `#cheatsheet`):**
-   - Interactive flashcards + Anki/MD export + `@media print` support.
+   - Clean interactive `<details>` flashcards (`Got It` / `Review Again`) without a bloated deck toolbar + `@media print` support.
