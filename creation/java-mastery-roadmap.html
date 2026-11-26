@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="twilightThyme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering Java Roadmap — r7duco</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root, [data-palette="twilightThyme"] {
+      --bg: #F7F6FA;
+      --card: #ECEAF2;
+      --muted: #E1DEEB;
+      --fg: #1F1C26;
+      --fg-muted: #565066;
+      --border: #DAD6E6;
+      --border-strong: #C3BDD4;
+      --accent: #5B3FA6;
+      --accent-tint: rgba(91, 63, 166, 0.09);
+      --success: #0F6E6E;
+      --success-tint: rgba(15, 110, 110, 0.09);
+      --danger: #B43434;
+      --danger-tint: rgba(180, 52, 52, 0.08);
+      --cue-insight-fg: #2B59B0;
+      --code-bg: #EAE7F3;
+      --code-fg: #241F33;
+      --tok-kw: #6D28D9;
+      --tok-type: #0F6E6E;
+      --tok-str: #964B16;
+      --tok-num: #2B59B0;
+      --tok-cmt: #736C85;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-xs: 4px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --svg-paper: var(--bg);
+      --svg-paper-2: var(--card);
+      --svg-ink: var(--fg);
+      --svg-muted: var(--fg-muted);
+      --svg-soft: var(--fg-muted);
+      --svg-rule: var(--border);
+      --svg-accent: var(--accent);
+      --svg-accent-tint: var(--accent-tint);
+      --svg-link: var(--cue-insight-fg);
+    }
+
+    [data-theme="dark"][data-palette="twilightThyme"] {
+      --bg: #16151A;
+      --card: #201E26;
+      --muted: #282530;
+      --fg: #EAE8F0;
+      --fg-muted: #9B96A8;
+      --border: #312E3A;
+      --border-strong: #423E4E;
+      --accent: #A68FD9;
+      --accent-tint: rgba(166, 143, 217, 0.12);
+      --success: #4CC9C0;
+      --success-tint: rgba(76, 201, 192, 0.12);
+      --danger: #E87A7A;
+      --danger-tint: rgba(232, 122, 122, 0.12);
+      --cue-insight-fg: #89B4FA;
+      --code-bg: #1B1922;
+      --code-fg: #E6E3F0;
+      --tok-kw: #C4B5FD;
+      --tok-type: #5EEAD4;
+      --tok-str: #FDBA74;
+      --tok-num: #93C5FD;
+      --tok-cmt: #7E7891;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+      overflow-x: clip;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) var(--bg);
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); border: 2px solid transparent; background-clip: content-box; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      font-size: 0.95rem;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Topbar */
+    header.topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .progress-track { height: 2px; width: 100%; background: transparent; }
+    .progress-fill {
+      height: 100%; width: 100%; background: var(--accent);
+      transform: scaleX(0); transform-origin: left; transition: transform 100ms linear;
+    }
+    .topbar-inner {
+      max-width: 1360px; margin: 0 auto; padding: 12px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; }
+    nav.pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav.pills a {
+      text-decoration: none; color: var(--fg-muted); font-size: 0.82rem; font-weight: 500;
+      padding: 4px 12px; border-radius: var(--radius-xs);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    nav.pills a:hover, nav.pills a.is-active { background: var(--card); color: var(--fg); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .btn:hover { background: var(--muted); border-color: var(--border-strong); }
+
+    /* Single Clean Editorial Container */
+    main.container {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+    }
+
+    .hero { padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-muted); margin-bottom: 8px; }
+    h1, h2, h3, h4 { font-family: var(--font-serif); }
+    h1 {
+      font-size: clamp(2rem, 3vw + 1rem, 2.75rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 12px;
+    }
+    .subtitle { color: var(--fg-muted); font-size: 1rem; max-width: 64ch; }
+    .hero-meta {
+      margin-top: 16px; font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--fg-muted); font-variant-numeric: tabular-nums;
+    }
+
+    section { margin-top: 48px; }
+    h2 { font-size: 1.5rem; font-weight: 500; margin-bottom: 12px; }
+    h3 { font-size: 1.2rem; font-weight: 500; }
+    h4 { font-size: 0.96rem; font-weight: 500; margin: 20px 0 8px; }
+    strong { font-weight: 600; color: var(--fg); }
+    p, li { max-width: 72ch; }
+    p + p { margin-top: 12px; }
+    ul { padding-inline-start: 20px; margin: 8px 0; }
+    li + li { margin-top: 8px; }
+    code { font-family: var(--font-mono); font-size: 0.85em; background: var(--accent-tint); color: var(--accent); padding: 2px 6px; border-radius: var(--radius-xs); }
+
+    /* Toolbar & Filter */
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding: 12px 16px; margin-bottom: 24px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .mastery-stat { font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+    .pass-filters { display: flex; gap: 4px; flex-wrap: wrap; }
+    .filter-chip {
+      font-family: var(--font-mono); font-size: 0.74rem; padding: 4px 12px;
+      border-radius: var(--radius-xs); border: 1px solid transparent;
+      background: transparent; color: var(--fg-muted); cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .filter-chip:hover { color: var(--fg); background: var(--muted); }
+    .filter-chip.is-active { background: var(--bg); color: var(--fg); border-color: var(--border); }
+
+    /* Clean Stage Cards */
+    .stage-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
+      min-width: 0;
+    }
+    .stage-card[hidden] { display: none; }
+    .stage-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .stage-meta { display: flex; align-items: center; gap: 8px; }
+    .mono-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+
+    .badge {
+      display: inline-flex; align-items: center; font-family: var(--font-mono);
+      font-size: 0.72rem; font-weight: 500; line-height: 1.25; white-space: nowrap;
+      padding: 4px 8px; border-radius: var(--radius-xs); border: none;
+      background: var(--muted); color: var(--fg-muted);
+    }
+    .badge-accent { background: var(--accent-tint); color: var(--accent); }
+    .badge-success { background: var(--success-tint); color: var(--success); }
+
+    /* Code Contrast */
+    .contrast-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+    @media (max-width: 760px) { .contrast-grid { grid-template-columns: 1fr; } }
+    .code-pane {
+      min-width: 0; background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); overflow: hidden;
+    }
+    .code-pane-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; background: var(--muted); border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500;
+    }
+    .code-bad { color: var(--danger); }
+    .code-good { color: var(--success); }
+    .code-pane pre {
+      margin: 0; padding: 16px; font-family: var(--font-mono); font-size: 0.8rem;
+      color: var(--code-fg); line-height: 1.55; overflow-x: auto; direction: ltr; text-align: left;
+    }
+    .tok-kw { color: var(--tok-kw); font-weight: 500; }
+    .tok-type { color: var(--tok-type); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-cmt { color: var(--tok-cmt); }
+    .copy-code-btn {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+      padding: 2px 8px; border-radius: var(--radius-xs);
+      border: 1px solid var(--border); background: var(--card); color: var(--fg-muted);
+      cursor: pointer; transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .copy-code-btn:hover { color: var(--fg); border-color: var(--border-strong); }
+    .copy-code-btn.is-copied { color: var(--success); border-color: var(--success); }
+
+    /* Tables */
+    .table-wrap {
+      max-width: 100%; overflow-x: auto; border: 1px solid var(--border);
+      border-radius: var(--radius); background: var(--card); margin: 16px 0;
+    }
+    .stage-card .table-wrap { background: var(--bg); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: start; padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    th { background: var(--muted); font-weight: 500; font-size: 0.78rem; color: var(--fg-muted); }
+
+    /* Responsive Diagram (Zero Horizontal Overflow) */
+    .diagram-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px; margin: 16px 0;
+    }
+    .diagram-frame {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px; overflow-x: auto; direction: ltr;
+    }
+    .diagram-frame svg { width: 100%; height: auto; display: block; }
+    .diagram-caption { font-size: 0.84rem; color: var(--fg-muted); padding: 8px 4px 4px; }
+
+    /* Clean Checklist */
+    .milestone-list { margin: 8px 0 16px; }
+    .milestone-item { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .milestone-item:last-child { border-bottom: none; }
+    .milestone-item input[type="checkbox"] { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .milestone-item label { cursor: pointer; font-size: 0.9rem; }
+    .milestone-item.is-done label { text-decoration: line-through; color: var(--fg-muted); }
+
+    details { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin: 12px 0; }
+    summary { cursor: pointer; font-weight: 500; list-style-position: inside; transition: color 150ms var(--ease); }
+    summary:hover { color: var(--accent); }
+    details[open] summary { margin-bottom: 8px; color: var(--accent); }
+
+    .deliverable {
+      border: 1px solid var(--border);
+      padding: 12px 16px; background: var(--bg); border-radius: var(--radius-sm);
+      margin-top: 12px; font-size: 0.9rem;
+    }
+    .deliverable strong { color: var(--success); }
+
+    /* Quiz */
+    .mcq-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+    .mcq-options { display: grid; gap: 8px; margin-top: 12px; }
+    .mcq-opt {
+      text-align: start; padding: 12px 16px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      cursor: pointer; font-family: var(--font-sans); font-size: 0.88rem;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .mcq-opt:hover { background: var(--muted); border-color: var(--border-strong); }
+    .mcq-opt.is-correct { border-color: var(--success); background: var(--success-tint); }
+    .mcq-opt.is-wrong { border-color: var(--danger); background: var(--danger-tint); }
+    .mcq-feedback { margin-top: 8px; font-size: 0.85rem; color: var(--fg-muted); }
+
+    .callout {
+      border: 1px solid var(--border); background: var(--card);
+      padding: 16px; border-radius: var(--radius-sm); margin: 16px 0; font-size: 0.9rem;
+    }
+
+    footer.site-footer { border-top: 1px solid var(--border); background: var(--card); }
+    .footer-inner {
+      max-width: 1360px; margin: 0 auto; padding: 16px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--fg-muted);
+    }
+    .footer-inner a { color: var(--fg-muted); text-decoration: none; }
+    .footer-inner a:hover { color: var(--fg); }
+
+    @media print {
+      header.topbar, .topbar-actions, footer.site-footer, #resetMilestonesBtn { display: none !important; }
+      body { background: #fff; color: #000; font-size: 10.5pt; }
+      .stage-card, .mcq-card, details, .diagram-frame, .table-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="topbar-inner">
+      <span class="brand-title">Mastering Java Roadmap</span>
+      <nav class="pills" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#map">Map</a>
+        <a href="#stages">Stages</a>
+        <a href="#tables">Detours</a>
+        <a href="#recall">Self-Check</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn" id="themeBtn" type="button">Dark</button>
+        <button class="btn" id="printBtn" type="button">Print</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="eyebrow">r7duco · Deep Learning Roadmap · Beginner → Java Mastery</div>
+      <h1>Mastering Java from First Principles</h1>
+      <p class="subtitle">A dependency-ordered, 6-stage path from your first JVM class file to concurrent, production-grade Java 21+ systems.</p>
+      <div class="hero-meta">6 stages · 30 milestones · 140–180 hrs · JDK 21 LTS</div>
+    </div>
+
+    <section id="overview">
+      <h2>1. 60-Second Overview</h2>
+      <p>Java mastery means understanding three invariants: <strong>how objects and references live on the JVM</strong>, <strong>how types and interfaces isolate change</strong>, and <strong>how threads, memory, and I/O behave under load</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Spiral Pass</th><th>Stages</th><th>Pareto Tag</th><th>Target Outcome</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Pass 1: Foundation</strong></td><td>01–02 (~45 hrs)</td><td><span class="badge badge-accent">Core 20%</span></td><td>Write clean OOP Java without null-pointer guesswork or static-method soup.</td></tr>
+            <tr><td><strong>Pass 2: Applied Fluency</strong></td><td>03–04 (~50 hrs)</td><td><span class="badge">Multiplier</span></td><td>Choose the right collection, generic bound, and stream/record idiom by reflex.</td></tr>
+            <tr><td><strong>Pass 3: Production &amp; Mastery</strong></td><td>05–06 (~60 hrs)</td><td><span class="badge badge-success">Production</span></td><td>Ship tested, observable, concurrent Java services and diagnose JVM bottlenecks.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="map">
+      <h2>2. Prerequisite Dependency Map</h2>
+      <p>Follow the arrows left-to-right. Skipping Stage 01 memory semantics makes Generics (Stage 03) and Concurrency (Stage 05) feel like magic instead of mechanics.</p>
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <svg role="img"
+               aria-labelledby="java-map-title java-map-desc"
+               viewBox="0 0 820 300">
+            <title id="java-map-title">Mastering Java 6-Stage Dependency Graph</title>
+            <desc id="java-map-desc">Three-pass topological dependency graph from Stage 1 JVM and Syntax through Stage 6 Production Architecture.</desc>
+            <defs>
+              <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--svg-muted)" />
+              </marker>
+              <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--svg-accent)" />
+              </marker>
+            </defs>
+
+            <rect x="16" y="16" width="244" height="208" rx="6" fill="var(--svg-paper-2)" stroke="var(--svg-rule)" stroke-dasharray="4 4" />
+            <text x="28" y="34" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" fill="var(--svg-soft)" letter-spacing="0.02em">Pass 1 · Core 20%</text>
+
+            <rect x="288" y="16" width="244" height="208" rx="6" fill="var(--svg-paper-2)" stroke="var(--svg-rule)" stroke-dasharray="4 4" />
+            <text x="300" y="34" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" fill="var(--svg-soft)" letter-spacing="0.02em">Pass 2 · Multiplier</text>
+
+            <rect x="560" y="16" width="244" height="208" rx="6" fill="var(--svg-paper-2)" stroke="var(--svg-rule)" stroke-dasharray="4 4" />
+            <text x="572" y="34" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" fill="var(--svg-soft)" letter-spacing="0.02em">Pass 3 · Production</text>
+
+            <line x1="138" y1="108" x2="138" y2="144" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arr-accent)" />
+            <path d="M 236,172 H 264 Q 272,172 272,164 V 88 Q 272,80 280,80 H 312" fill="none" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arr-accent)" />
+            <line x1="410" y1="108" x2="410" y2="144" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-muted)" />
+            <line x1="508" y1="72" x2="584" y2="72" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-muted)" />
+            <path d="M 508,172 H 536 Q 544,172 544,164 V 96 Q 544,88 552,88 H 584" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-muted)" />
+            <line x1="682" y1="108" x2="682" y2="144" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arr-accent)" />
+
+            <rect x="40" y="52" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="none" />
+            <rect x="40" y="52" width="196" height="56" rx="6" fill="var(--svg-accent-tint)" stroke="var(--svg-accent)" stroke-width="1.6" />
+            <text x="138" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-ink)">01. Syntax &amp; Memory</text>
+            <text x="138" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-soft)">Stack · Heap · Primitives</text>
+
+            <rect x="40" y="144" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="none" />
+            <rect x="40" y="144" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="var(--svg-ink)" stroke-width="1.3" />
+            <text x="138" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-ink)">02. OOP &amp; Contracts</text>
+            <text x="138" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-soft)">Interfaces · Composition</text>
+
+            <rect x="312" y="52" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="none" />
+            <rect x="312" y="52" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="var(--svg-ink)" stroke-width="1.3" />
+            <text x="410" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-ink)">03. Collections &amp; Generics</text>
+            <text x="410" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-soft)">List/Map · PECS · Exceptions</text>
+
+            <rect x="312" y="144" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="none" />
+            <rect x="312" y="144" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="var(--svg-ink)" stroke-width="1.3" />
+            <text x="410" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-ink)">04. Modern Java 17–21</text>
+            <text x="410" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-soft)">Streams · Records · Sealed</text>
+
+            <rect x="584" y="52" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="none" />
+            <rect x="584" y="52" width="196" height="56" rx="6" fill="var(--svg-accent-tint)" stroke="var(--svg-accent)" stroke-width="1.6" />
+            <text x="682" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-ink)">05. Concurrency &amp; JVM</text>
+            <text x="682" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-soft)">Virtual Threads · GC · JMM</text>
+
+            <rect x="584" y="144" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="none" />
+            <rect x="584" y="144" width="196" height="56" rx="6" fill="var(--svg-paper)" stroke="var(--svg-ink)" stroke-width="1.3" />
+            <text x="682" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-ink)">06. Production Craft</text>
+            <text x="682" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-soft)">JUnit 5 · Maven · JDBC/REST</text>
+
+            <line x1="16" y1="244" x2="804" y2="244" stroke="var(--svg-rule)" stroke-width="1" />
+            <rect x="24" y="260" width="14" height="14" rx="3" fill="var(--svg-accent-tint)" stroke="var(--svg-accent)" stroke-width="1.5" />
+            <text x="46" y="271" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-muted)">Critical Gate (unlocks next pass)</text>
+            <rect x="296" y="260" width="14" height="14" rx="3" fill="var(--svg-paper)" stroke="var(--svg-ink)" stroke-width="1.3" />
+            <text x="318" y="271" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-muted)">Core Stage</text>
+            <line x1="436" y1="267" x2="472" y2="267" stroke="var(--svg-accent)" stroke-width="1.6" marker-end="url(#arr-accent)" />
+            <text x="482" y="271" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--svg-muted)">Strict Prerequisite</text>
+          </svg>
+        </div>
+        <figcaption class="diagram-caption">
+          <strong>What to notice:</strong> Stages 01 and 05 are the two critical gates — Stage 01 grounds reference semantics in memory, while Stage 05 turns single-threaded code into scalable JVM systems.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="stages">
+      <h2>3. Deep Interactive Stages</h2>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <span class="mastery-stat" id="milestoneStat">0 / 30 completed</span>
+          <div class="pass-filters" role="group" aria-label="Filter stages by pass">
+            <button class="filter-chip is-active" type="button" data-pass="all">All</button>
+            <button class="filter-chip" type="button" data-pass="1">Pass 1</button>
+            <button class="filter-chip" type="button" data-pass="2">Pass 2</button>
+            <button class="filter-chip" type="button" data-pass="3">Pass 3</button>
+          </div>
+        </div>
+        <button class="btn" id="resetMilestonesBtn" type="button">Reset Progress</button>
+      </div>
+
+      <!-- STAGE 1 -->
+      <article class="stage-card" id="stage-1" data-pass="1" data-stage="1">
+        <div class="stage-head">
+          <h3>01. Java Syntax &amp; JVM Memory Model</h3>
+          <div class="stage-meta">
+            <span class="badge badge-accent">Core 20%</span>
+            <span class="mono-num" data-stage-badge="1">0 / 5</span>
+          </div>
+        </div>
+        <p><strong>Core Mental Model:</strong> Java is <strong>pass-by-value</strong> everywhere. Primitives hold raw bits on the stack; object variables hold a <strong>copy of a memory address</strong> (a reference) pointing to the heap.</p>
+        <p><strong>Where the analogy breaks:</strong> Reassigning a parameter inside a method swaps your local ticket copy, leaving the caller's ticket untouched; mutating fields through that ticket modifies the shared heap object.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Exact APIs / Concepts</th><th>Why It Matters</th><th>Done When...</th></tr></thead>
+            <tbody>
+              <tr><td>Toolchain</td><td><code>javac</code>, <code>java</code>, JDK 21 LTS, JShell</td><td>Separates compile-time bytecode from runtime JVM execution.</td><td>You compile and run a multi-file package from the CLI without an IDE.</td></tr>
+              <tr><td>Primitives vs. Wrappers</td><td><code>int</code>, <code>long</code>, <code>double</code>, <code>boolean</code> vs. <code>Integer</code></td><td>Prevents silent autoboxing NPEs and <code>==</code> caching bugs above 127.</td><td>You explain why <code>Integer.valueOf(200) == 200</code> is true while two boxed 200s are not.</td></tr>
+              <tr><td>Strings &amp; Immutability</td><td><code>String</code>, <code>StringBuilder</code>, <code>.equals()</code></td><td>Avoids O(n²) loop allocations and reference-equality bugs.</td><td>You never compare strings with <code>==</code> and use <code>StringBuilder</code> in loops.</td></tr>
+              <tr><td>Control Flow &amp; Arrays</td><td>Enhanced <code>for</code>, switch expressions, <code>Arrays</code></td><td>Clean iteration without off-by-one index errors.</td><td>You write value-returning <code>switch</code> expressions cleanly.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-bad">Naive / Buggy</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>String out = "";
+for (String s : items) {
+    if (s == "STOP") break; // compares addresses!
+    out += s + ",";         // O(n^2) allocations
+}</pre>
+          </div>
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-good">Idiomatic Java 21</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>var sb = new StringBuilder();
+for (String s : items) {
+    if ("STOP".equals(s)) break;
+    if (!sb.isEmpty()) sb.append(',');
+    sb.append(s);
+}</pre>
+          </div>
+        </div>
+
+        <h4>Milestones</h4>
+        <div class="milestone-list">
+          <div class="milestone-item"><input type="checkbox" id="m1" data-stage="1"><label for="m1">Install JDK 21 LTS and verify <code>java -version</code> and <code>jshell</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m2" data-stage="1"><label for="m2">Trace stack frames vs. heap objects on paper for a 3-method call chain.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m3" data-stage="1"><label for="m3">Explain pass-by-value for both primitives and object references.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m4" data-stage="1"><label for="m4">Replace all <code>==</code> string checks with <code>Objects.equals</code> or literal-first <code>.equals()</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m5" data-stage="1"><label for="m5">Use <code>StringBuilder</code> and modern switch expressions in a CLI utility.</label></div>
+        </div>
+
+        <details>
+          <summary>Deep Dive: Internals &amp; Interview Questions (Stage 01)</summary>
+          <ul>
+            <li><strong>String Pool:</strong> Literals live in the String Table; <code>new String("x")</code> forces an extra heap allocation.</li>
+            <li><strong>Interview Q1:</strong> Why does <code>Integer a = 100, b = 100; a == b</code> return <code>true</code>, but <code>1000 == 1000</code> (boxed) return <code>false</code>? (IntegerCache covers -128..127.)</li>
+            <li><strong>Interview Q2:</strong> What is the difference between <code>final</code> on a primitive vs. <code>final</code> on a reference? (Prevents rebinding the reference, not mutating the object's fields.)</li>
+          </ul>
+        </details>
+
+        <div class="deliverable">
+          <strong>Prove-It Deliverable — CLI Expense Ledger:</strong> Build a zero-dependency CLI tool that reads expenses from <code>Scanner</code> and prints category totals. <strong>Acceptance criteria:</strong> (1) Zero <code>NullPointerException</code> on empty input, (2) Formatted table via <code>StringBuilder</code>, (3) Compiles cleanly with <code>javac -Xlint:all</code>.
+        </div>
+      </article>
+
+      <!-- STAGE 2 -->
+      <article class="stage-card" id="stage-2" data-pass="1" data-stage="2">
+        <div class="stage-head">
+          <h3>02. OOP, Interfaces &amp; Composition</h3>
+          <div class="stage-meta">
+            <span class="badge badge-accent">Core 20%</span>
+            <span class="mono-num" data-stage-badge="2">0 / 5</span>
+          </div>
+        </div>
+        <p><strong>Core Mental Model:</strong> Classes bundle <strong>state + invariants</strong>; interfaces define <strong>capabilities</strong> without locking you into a family tree. Always prefer <strong>composition over inheritance</strong> ("has-a" beats "is-a") so changing one behavior never breaks subclasses.</p>
+        <p><strong>Where the analogy breaks:</strong> Don't turn every data holder into a giant class with setters — protect invariants in constructors and expose behavior, not raw mutable fields.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Exact APIs / Concepts</th><th>Why It Matters</th><th>Done When...</th></tr></thead>
+            <tbody>
+              <tr><td>Encapsulation</td><td><code>private</code> fields, constructors, defensive copies</td><td>Guarantees an object can never enter an invalid state.</td><td>Your domain classes validate inputs in constructors and avoid blind setters.</td></tr>
+              <tr><td>Interfaces &amp; Polymorphism</td><td><code>interface</code>, <code>default</code> methods, dynamic dispatch</td><td>Lets callers depend on contracts instead of concrete classes.</td><td>You swap two implementations without editing the caller.</td></tr>
+              <tr><td>Value Equality</td><td><code>equals()</code>, <code>hashCode()</code>, <code>toString()</code></td><td>Broken <code>hashCode</code> silently breaks <code>HashMap</code> and <code>HashSet</code>.</td><td>You state the <code>equals</code>/<code>hashCode</code> contract from memory.</td></tr>
+              <tr><td>Packages &amp; Visibility</td><td><code>public</code>, package-private, <code>protected</code></td><td>Controls API surface so internals can evolve safely.</td><td>Helper classes stay package-private by default.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-bad">Naive / Rigid</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>class DiscountedOrder extends Order {
+    public double total; // anyone can set total = -50
+    // breaks if Order changes internal tax logic
+}</pre>
+          </div>
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-good">Idiomatic Java 21</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>interface DiscountPolicy { BigDecimal apply(BigDecimal price); }
+
+final class Order {
+    private final DiscountPolicy policy;
+    Order(DiscountPolicy policy) { this.policy = Objects.requireNonNull(policy); }
+}</pre>
+          </div>
+        </div>
+
+        <h4>Milestones</h4>
+        <div class="milestone-list">
+          <div class="milestone-item"><input type="checkbox" id="m6" data-stage="2"><label for="m6">Model a domain entity with constructor validation and zero public mutable fields.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m7" data-stage="2"><label for="m7">Refactor an <code>if/else</code> type switch into an interface with 3 implementations.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m8" data-stage="2"><label for="m8">Implement symmetric, transitive <code>equals()</code> and matching <code>hashCode()</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m9" data-stage="2"><label for="m9">Use <code>BigDecimal</code> instead of <code>double</code> for monetary math.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m10" data-stage="2"><label for="m10">Replace deep inheritance with constructor-injected composition.</label></div>
+        </div>
+
+        <details>
+          <summary>Deep Dive: Internals &amp; Interview Questions (Stage 02)</summary>
+          <ul>
+            <li><strong>Dynamic Dispatch:</strong> The JVM resolves overridden instance methods at runtime via vtable lookup on the actual heap object, not the variable's declared type.</li>
+            <li><strong>Interview Q1:</strong> Why must <code>a.equals(b) == true</code> imply <code>a.hashCode() == b.hashCode()</code>? (Hash buckets are indexed by hashCode first; unequal hashes land in different buckets.)</li>
+            <li><strong>Interview Q2:</strong> When is an <code>abstract class</code> still better than an <code>interface</code>? (When subclasses share non-public mutable state or constructor invariants.)</li>
+          </ul>
+        </details>
+
+        <div class="deliverable">
+          <strong>Prove-It Deliverable — Pluggable Notification Router:</strong> Build a mini notifier supporting Email, SMS, and Console channels via a shared <code>Notifier</code> interface. <strong>Acceptance criteria:</strong> (1) Adding a 4th channel requires zero edits to <code>NotificationService</code>, (2) Monetary/retry configs are immutable, (3) Proper <code>equals</code>/<code>hashCode</code> on message objects.
+        </div>
+      </article>
+
+      <!-- STAGE 3 -->
+      <article class="stage-card" id="stage-3" data-pass="2" data-stage="3">
+        <div class="stage-head">
+          <h3>03. Collections, Generics &amp; Exceptions</h3>
+          <div class="stage-meta">
+            <span class="badge">Multiplier</span>
+            <span class="mono-num" data-stage-badge="3">0 / 5</span>
+          </div>
+        </div>
+        <p><strong>Core Mental Model:</strong> Generics give you <strong>compile-time type safety</strong> with zero runtime casting (via type erasure). Collections trade memory and lookup speed cleanly: <code>ArrayList</code> for contiguous indexing, <code>HashMap</code> for O(1) key lookup, <code>ArrayDeque</code> for stacks/queues.</p>
+        <p><strong>Where the analogy breaks:</strong> Because generics erase at runtime, you cannot write <code>new T[]</code> or <code>obj instanceof List&lt;String&gt;</code>; the JVM only sees raw <code>List</code>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Exact APIs / Concepts</th><th>Why It Matters</th><th>Done When...</th></tr></thead>
+            <tbody>
+              <tr><td>Core Collections</td><td><code>List</code>, <code>Set</code>, <code>Map</code>, <code>ArrayDeque</code></td><td>Choosing <code>LinkedList</code> over <code>ArrayList</code> hurts CPU cache locality.</td><td>You default to <code>ArrayList</code>, <code>HashMap</code>, <code>HashSet</code>, and <code>ArrayDeque</code>.</td></tr>
+              <tr><td>Generics &amp; Wildcards</td><td><code>&lt;T&gt;</code>, <code>? extends T</code>, <code>? super T</code> (PECS)</td><td>Makes library APIs flexible without sacrificing type safety.</td><td>You apply "Producer Extends, Consumer Super" without guessing.</td></tr>
+              <tr><td>Exceptions &amp; Resources</td><td><code>try-with-resources</code>, <code>AutoCloseable</code>, unchecked vs. checked</td><td>Prevents leaked file handles and swallowed stack traces.</td><td>You never write an empty <code>catch (Exception e) {}</code> block.</td></tr>
+              <tr><td>Iteration Safety</td><td><code>Iterator.remove()</code>, <code>List.of()</code>, <code>Map.copyOf()</code></td><td>Prevents <code>ConcurrentModificationException</code> during filtering.</td><td>You use <code>removeIf()</code> or streams instead of mutating inside a for-each loop.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-bad">Naive / Unsafe</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>List list = new ArrayList(); // raw type
+for (Object o : list) {
+    list.remove(o);          // CME crash!
+}
+var r = new BufferedReader(new FileReader(path)); // leaks</pre>
+          </div>
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-good">Idiomatic Java 21</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>items.removeIf(Item::isExpired);
+
+try (var reader = Files.newBufferedReader(path)) {
+    return reader.lines().toList();
+}</pre>
+          </div>
+        </div>
+
+        <h4>Milestones</h4>
+        <div class="milestone-list">
+          <div class="milestone-item"><input type="checkbox" id="m11" data-stage="3"><label for="m11">Explain Big-O lookup/insert trade-offs for <code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, and <code>ArrayDeque</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m12" data-stage="3"><label for="m12">Write a generic method using <code>? extends</code> to read and <code>? super</code> to write.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m13" data-stage="3"><label for="m13">Use <code>try-with-resources</code> for every <code>AutoCloseable</code> I/O stream.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m14" data-stage="3"><label for="m14">Return unmodifiable collections (<code>List.copyOf</code>) from domain getters.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m15" data-stage="3"><label for="m15">Design custom domain exceptions that preserve the root <code>cause</code>.</label></div>
+        </div>
+
+        <details>
+          <summary>Deep Dive: Internals &amp; Interview Questions (Stage 03)</summary>
+          <ul>
+            <li><strong>HashMap in Java 8+:</strong> Buckets convert from linked lists to balanced red-black trees when a bucket exceeds 8 collisions (and capacity &ge; 64), bounding worst-case lookup to O(log n).</li>
+            <li><strong>Interview Q1:</strong> Why is <code>Stack</code> legacy and replaced by <code>ArrayDeque</code>? (<code>Stack</code> extends synchronized <code>Vector</code>, adding lock overhead on every push/pop.)</li>
+            <li><strong>Interview Q2:</strong> What does PECS stand for? (Producer Extends, Consumer Super — read from <code>? extends T</code>, write into <code>? super T</code>.)</li>
+          </ul>
+        </details>
+
+        <div class="deliverable">
+          <strong>Prove-It Deliverable — In-Memory LRU Cache + Log Parser:</strong> Implement a generic <code>Cache&lt;K, V&gt;</code> backed by <code>LinkedHashMap</code> and parse a CSV/log file with <code>Files.newBufferedReader</code>. <strong>Acceptance criteria:</strong> (1) Zero resource leaks on malformed lines, (2) Generic bounds compile cleanly, (3) Unit-tested eviction order.
+        </div>
+      </article>
+
+      <!-- STAGE 4 -->
+      <article class="stage-card" id="stage-4" data-pass="2" data-stage="4">
+        <div class="stage-head">
+          <h3>04. Modern Java 17–21 (Lambdas, Streams &amp; Records)</h3>
+          <div class="stage-meta">
+            <span class="badge">Multiplier</span>
+            <span class="mono-num" data-stage-badge="4">0 / 5</span>
+          </div>
+        </div>
+        <p><strong>Core Mental Model:</strong> Separate <strong>data</strong> from <strong>behavior</strong> cleanly: <strong>Records</strong> model immutable data tuples, <strong>Sealed interfaces</strong> close type hierarchies for exhaustive pattern matching, and <strong>Streams</strong> compose lazy data pipelines without mutating external state.</p>
+        <p><strong>Where the analogy breaks:</strong> Streams are single-use lazy pipelines, not collections; mutating shared lists inside <code>.forEach()</code> defeats the model and breaks parallel streams.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Exact APIs / Concepts</th><th>Why It Matters</th><th>Done When...</th></tr></thead>
+            <tbody>
+              <tr><td>Records &amp; Sealed Types</td><td><code>record</code>, <code>sealed interface</code>, <code>permits</code></td><td>Eliminates boilerplate DTOs and enables compiler-checked switches.</td><td>You model API responses and algebraic states with sealed + record types.</td></tr>
+              <tr><td>Pattern Matching</td><td><code>switch</code> patterns, <code>instanceof</code> bindings</td><td>Replaces fragile cast chains with exhaustive compile-time checks.</td><td>Your <code>switch</code> over sealed types needs no catch-all <code>default</code> branch.</td></tr>
+              <tr><td>Streams &amp; Collectors</td><td><code>filter</code>, <code>map</code>, <code>groupingBy</code>, <code>toList()</code></td><td>Expresses transformations declaratively with minimal nesting.</td><td>You group and summarize datasets using <code>Collectors.groupingBy</code>.</td></tr>
+              <tr><td>Optional Discipline</td><td><code>Optional.ofNullable</code>, <code>orElseThrow</code>, <code>map</code></td><td>Signals "may be absent" in return types without <code>null</code> checks.</td><td>You never use <code>Optional</code> as a field or method parameter.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-bad">Naive / Imperative</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+for (User u : users) {
+    if (u.isActive() &amp;&amp; u.getEmail() != null) {
+        names.add(u.getEmail().toLowerCase());
+    }
+}</pre>
+          </div>
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-good">Idiomatic Java 21</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>List&lt;String&gt; emails = users.stream()
+    .filter(User::isActive)
+    .map(User::email)
+    .filter(Objects::nonNull)
+    .map(String::toLowerCase)
+    .toList();</pre>
+          </div>
+        </div>
+
+        <h4>Milestones</h4>
+        <div class="milestone-list">
+          <div class="milestone-item"><input type="checkbox" id="m16" data-stage="4"><label for="m16">Replace a 60-line POJO DTO with a compact-constructor <code>record</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m17" data-stage="4"><label for="m17">Model a 3-state result (<code>Ok</code>, <code>Retry</code>, <code>Failed</code>) with a <code>sealed interface</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m18" data-stage="4"><label for="m18">Write a multi-step stream using <code>Collectors.groupingBy</code> and <code>summingLong</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m19" data-stage="4"><label for="m19">Use <code>Optional.orElseGet</code> (lazy) instead of <code>orElse</code> (eager) for expensive defaults.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m20" data-stage="4"><label for="m20">Explain why <code>orElse(createDefault())</code> still executes even when Present.</label></div>
+        </div>
+
+        <details>
+          <summary>Deep Dive: Internals &amp; Interview Questions (Stage 04)</summary>
+          <ul>
+            <li><strong>Eager vs. Lazy Optional:</strong> <code>opt.orElse(expensive())</code> evaluates <code>expensive()</code> unconditionally; <code>opt.orElseGet(() -&gt; expensive())</code> only runs on empty.</li>
+            <li><strong>Interview Q1:</strong> Why shouldn't you use <code>parallelStream()</code> for HTTP/DB calls? (It shares the global <code>ForkJoinPool.commonPool()</code> sized to CPU cores; blocking I/O starves the entire JVM.)</li>
+          </ul>
+        </details>
+
+        <div class="deliverable">
+          <strong>Prove-It Deliverable — Sales Analytics Engine:</strong> Aggregate a dataset of 10k order records by region and status using Records, Sealed payment outcomes, and Streams. <strong>Acceptance criteria:</strong> (1) Zero mutable shared accumulators, (2) Exhaustive pattern-matching switch, (3) Clean summary report output.
+        </div>
+      </article>
+
+      <!-- STAGE 5 -->
+      <article class="stage-card" id="stage-5" data-pass="3" data-stage="5">
+        <div class="stage-head">
+          <h3>05. Concurrency, Virtual Threads &amp; JVM Internals</h3>
+          <div class="stage-meta">
+            <span class="badge badge-success">Production</span>
+            <span class="mono-num" data-stage-badge="5">0 / 5</span>
+          </div>
+        </div>
+        <p><strong>Core Mental Model:</strong> Threads are unsafe when they share <strong>mutable state without happens-before visibility</strong>. Protect invariants with immutability, <code>ConcurrentHashMap</code>, or atomic types first; reach for <code>Executors</code> and Java 21 <strong>Virtual Threads</strong> for high-throughput blocking I/O.</p>
+        <p><strong>Where the analogy breaks:</strong> <code>volatile</code> guarantees visibility across CPU caches, <strong>not</strong> atomicity of compound actions like <code>count++</code>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Exact APIs / Concepts</th><th>Why It Matters</th><th>Done When...</th></tr></thead>
+            <tbody>
+              <tr><td>Java Memory Model (JMM)</td><td><code>volatile</code>, <code>synchronized</code>, happens-before</td><td>Prevents stale reads and instruction-reordering race conditions.</td><td>You explain why <code>count++</code> on a <code>volatile int</code> still loses updates.</td></tr>
+              <tr><td>Thread-Safe Primitives</td><td><code>AtomicLong</code>, <code>ConcurrentHashMap</code>, <code>CompletableFuture</code></td><td>Lock-free or striped concurrency outperforms coarse locks.</td><td>You compose async tasks with <code>CompletableFuture</code> and timeouts.</td></tr>
+              <tr><td>Virtual Threads (Java 21)</td><td><code>Executors.newVirtualThreadPerTaskExecutor()</code></td><td>Scales blocking I/O to tens of thousands of concurrent tasks cheaply.</td><td>You benchmark virtual threads vs. fixed platform pool on simulated I/O.</td></tr>
+              <tr><td>GC &amp; Profiling</td><td>G1GC, ZGC, JFR, heap dumps, VisualVM</td><td>Turns "app is slow" into measurable allocation/pause data.</td><td>You capture a Flight Recorder profile and inspect top allocations.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-bad">Naive / Broken</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>volatile int count = 0; // NOT atomic!
+for (var job : jobs) {
+    new Thread(() -&gt; count++).start(); // raw OS threads
+}</pre>
+          </div>
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-good">Idiomatic Java 21</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>var count = new AtomicInteger();
+try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
+    jobs.forEach(job -&gt; exec.submit(() -&gt; {
+        process(job);
+        count.incrementAndGet();
+    }));
+}</pre>
+          </div>
+        </div>
+
+        <h4>Milestones</h4>
+        <div class="milestone-list">
+          <div class="milestone-item"><input type="checkbox" id="m21" data-stage="5"><label for="m21">Reproduce a race condition with 10 threads and fix it with <code>AtomicInteger</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m22" data-stage="5"><label for="m22">Use <code>ConcurrentHashMap.computeIfAbsent</code> instead of check-then-act.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m23" data-stage="5"><label for="m23">Run 5,000 simulated I/O tasks with <code>newVirtualThreadPerTaskExecutor()</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m24" data-stage="5"><label for="m24">Always call <code>shutdown()</code> or <code>try-with-resources</code> on <code>ExecutorService</code>.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m25" data-stage="5"><label for="m25">Explain Young Gen vs. Old Gen GC and how G1GC collects regions.</label></div>
+        </div>
+
+        <details>
+          <summary>Deep Dive: Internals &amp; Interview Questions (Stage 05)</summary>
+          <ul>
+            <li><strong>Virtual Thread Pinning:</strong> In Java 21, holding a <code>synchronized</code> block across a blocking I/O call pins the carrier OS thread; prefer <code>ReentrantLock</code> around I/O. (Fixed in Java 24 via JEP 491.)</li>
+            <li><strong>Interview Q1:</strong> Why can <code>ConcurrentHashMap</code> still have a race condition if you write <code>if (!map.containsKey(k)) map.put(k, v)</code>? (Each call is atomic alone, but the gap between them is not; use <code>putIfAbsent</code> or <code>computeIfAbsent</code>.)</li>
+          </ul>
+        </details>
+
+        <div class="deliverable">
+          <strong>Prove-It Deliverable — Concurrent Link Checker:</strong> Crawl and verify 200 URLs concurrently using Java's <code>HttpClient</code> and Virtual Threads with per-request timeouts. <strong>Acceptance criteria:</strong> (1) Graceful cancellation on timeout, (2) Thread-safe summary stats, (3) Zero leaked threads on exit.
+        </div>
+      </article>
+
+      <!-- STAGE 6 -->
+      <article class="stage-card" id="stage-6" data-pass="3" data-stage="6">
+        <div class="stage-head">
+          <h3>06. Testing, Build Tools &amp; Production Architecture</h3>
+          <div class="stage-meta">
+            <span class="badge badge-success">Production</span>
+            <span class="mono-num" data-stage-badge="6">0 / 5</span>
+          </div>
+        </div>
+        <p><strong>Core Mental Model:</strong> Production Java is defined by <strong>reproducible builds</strong> (Maven/Gradle), <strong>fast automated tests</strong> (JUnit 5 + Mockito/AssertJ), and <strong>explicit boundaries</strong> between domain logic, HTTP/JSON transport, and SQL persistence.</p>
+        <p><strong>Where the analogy breaks:</strong> Mocking everything in unit tests gives green builds that fail in production; pair fast domain unit tests with real DB/integration tests.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Exact APIs / Concepts</th><th>Why It Matters</th><th>Done When...</th></tr></thead>
+            <tbody>
+              <tr><td>Build &amp; Dependencies</td><td>Maven (<code>pom.xml</code>) or Gradle, BOMs</td><td>Locks dependency versions and produces runnable JARs.</td><td>You build, test, and package a fat JAR from the command line.</td></tr>
+              <tr><td>Testing Craft</td><td>JUnit 5 (<code>@ParameterizedTest</code>), AssertJ</td><td>Catches regressions in seconds before code hits review.</td><td>Your domain logic has &gt;80% branch coverage with readable assertions.</td></tr>
+              <tr><td>Persistence &amp; Transactions</td><td>JDBC / HikariCP / Spring Data, <code>@Transactional</code></td><td>Prevents connection-pool exhaustion and partial DB writes.</td><td>You parameterize every SQL query and size connection pools deliberately.</td></tr>
+              <tr><td>Observability</td><td>SLF4J + Logback, structured logs, health checks</td><td>Turns production incidents into searchable request traces.</td><td>Never log with <code>System.out.println</code>; use parameterized SLF4J loggers.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-bad">Naive / Fragile</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>String sql = "SELECT * FROM users WHERE email = '" + email + "'";
+System.out.println("Querying " + email); // unbuffered</pre>
+          </div>
+          <div class="code-pane">
+            <div class="code-pane-head"><span class="code-good">Idiomatic Java 21</span><button class="copy-code-btn" type="button">Copy</button></div>
+            <pre>log.debug("Fetching user by email={}", email);
+try (var ps = conn.prepareStatement("SELECT id, name FROM users WHERE email = ?")) {
+    ps.setString(1, email);
+    try (var rs = ps.executeQuery()) { /* map row */ }
+}</pre>
+          </div>
+        </div>
+
+        <h4>Milestones</h4>
+        <div class="milestone-list">
+          <div class="milestone-item"><input type="checkbox" id="m26" data-stage="6"><label for="m26">Configure a Maven or Gradle project targeting Java 21 with JUnit 5.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m27" data-stage="6"><label for="m27">Write <code>@ParameterizedTest</code> suites covering boundary &amp; null inputs.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m28" data-stage="6"><label for="m28">Execute parameterized JDBC queries inside an explicit transaction boundary.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m29" data-stage="6"><label for="m29">Replace all <code>System.out</code> diagnostics with parameterized SLF4J logging.</label></div>
+          <div class="milestone-item"><input type="checkbox" id="m30" data-stage="6"><label for="m30">Build and run a packaged REST service (Spring Boot or Javalin) with health checks.</label></div>
+        </div>
+
+        <details>
+          <summary>Deep Dive: Internals &amp; Interview Questions (Stage 06)</summary>
+          <ul>
+            <li><strong>Spring <code>@Transactional</code> Trap:</strong> Proxy-based AOP only intercepts external calls; calling a <code>@Transactional</code> method from another method in the <strong>same</strong> class bypasses the transaction proxy.</li>
+            <li><strong>Interview Q1:</strong> Why is a small HikariCP pool (e.g., 10–20 connections) often faster than 200 connections? (Avoids DB CPU context-switching and lock contention.)</li>
+          </ul>
+        </details>
+
+        <div class="deliverable">
+          <strong>Prove-It Deliverable — Tested REST Bookmark API:</strong> Build a small REST API backed by SQLite/PostgreSQL with Maven, JUnit 5 tests, and structured logging. <strong>Acceptance criteria:</strong> (1) <code>mvn test</code> passes offline/locally, (2) Zero SQL string concatenation, (3) Explicit HTTP error mapping (400/404/500).
+        </div>
+      </article>
+    </section>
+
+    <section id="tables">
+      <h2>4. Common Detours &amp; Traps</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>Common Detour / Trap</th><th>How to Stay on Track</th></tr></thead>
+          <tbody>
+            <tr><td>Stage 01</td><td>Spending weeks memorizing Swing/JavaFX or old <code>Date</code>/<code>Calendar</code> APIs.</td><td>Stick to <code>java.time</code> (<code>Instant</code>, <code>LocalDate</code>) and CLI/backend fundamentals.</td></tr>
+            <tr><td>Stage 02</td><td>Building 4-level inheritance trees (<code>Animal → Mammal → Dog</code>).</td><td>Keep inheritance shallow (max 1 level) and compose interfaces instead.</td></tr>
+            <tr><td>Stage 03</td><td>Using <code>Vector</code>, <code>Hashtable</code>, or raw unparameterized collections.</td><td>Use <code>ArrayList</code>, <code>HashMap</code>, and bounded generics everywhere.</td></tr>
+            <tr><td>Stage 04</td><td>Overusing complex 10-line nested Streams where a <code>for</code> loop is clearer.</td><td>Use Streams for linear filter/map/group; use loops for multi-variable state.</td></tr>
+            <tr><td>Stage 05</td><td>Jumping straight into Spring Boot without understanding threads or blocking I/O.</td><td>Build one raw <code>ExecutorService</code> + <code>HttpClient</code> exercise first.</td></tr>
+            <tr><td>Stage 06</td><td>Tutorial hell — watching framework videos without writing tests.</td><td>Every framework feature you learn must ship with 2 JUnit 5 tests.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="recall">
+      <h2>5. Readiness Self-Check</h2>
+      <p>Test your mental models before moving to the next pass. Click an option to check your reasoning.</p>
+
+      <div class="mcq-card">
+        <strong>Q1 (Stage 01 — Pass-by-Value):</strong> You pass a <code>List&lt;String&gt;</code> into <code>void reset(List&lt;String&gt; list) { list = new ArrayList&lt;&gt;(); }</code>. What does the caller's list contain afterward?
+        <div class="mcq-options">
+          <button class="mcq-opt" type="button" data-why="Reassigning the parameter only updates the local copy of the reference.">An empty list</button>
+          <button class="mcq-opt" type="button" data-correct data-why="Java passes a copy of the reference; reassigning the parameter never changes the caller's variable.">Its original elements unchanged</button>
+          <button class="mcq-opt" type="button" data-why="No exception is thrown by reassigning a non-final parameter.">A NullPointerException</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="mcq-card">
+        <strong>Q2 (Stage 03 — Generics PECS):</strong> You are writing a method <code>sumAll(List&lt;...&gt; nums)</code> that only reads <code>Number</code> values from the list. Which signature accepts <code>List&lt;Integer&gt;</code> and <code>List&lt;Double&gt;</code>?
+        <div class="mcq-options">
+          <button class="mcq-opt" type="button" data-why="List<Number> is invariant — List<Integer> is NOT a subtype of List<Number>."><code>List&lt;Number&gt;</code></button>
+          <button class="mcq-opt" type="button" data-correct data-why="Producer Extends: ? extends Number lets you safely read Number values from any subtype list."><code>List&lt;? extends Number&gt;</code></button>
+          <button class="mcq-opt" type="button" data-why="? super Number is for writing/consuming Numbers, and reads only as Object."><code>List&lt;? super Number&gt;</code></button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="mcq-card">
+        <strong>Q3 (Stage 05 — Concurrency):</strong> Two threads increment a shared <code>volatile int counter</code> 10,000 times each via <code>counter++</code>. What is guaranteed at the end?
+        <div class="mcq-options">
+          <button class="mcq-opt" type="button" data-why="volatile ensures visibility, not atomicity — read-modify-write can still interleave and lose updates.">Exactly 20,000</button>
+          <button class="mcq-opt" type="button" data-correct data-why="counter++ is three steps (read, add, write), so updates can be lost unless you use AtomicInteger or locking.">Up to 20,000 (updates may be lost)</button>
+          <button class="mcq-opt" type="button" data-why="volatile does not throw ConcurrentModificationException.">ConcurrentModificationException</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="callout">
+        <strong>Spaced Review Schedule:</strong> Revisit your unchecked milestones on <strong>Day 1, Day 3, Day 7, and Day 30</strong> — each stage's deliverable is only done when you can rebuild its core pattern from memory without copying.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Mastering Java Roadmap · r7duco</span>
+      <a href="#">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const STORE_KEY = 'r7duco:' + (document.title || 'java-mastery-roadmap');
+    const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } })();
+    const persist = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch {} };
+
+    const fill = document.getElementById('progressFill');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const ratio = Math.min(1, Math.max(0, h.scrollTop / (h.scrollHeight - h.clientHeight || 1)));
+      fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }, { passive: true });
+
+    const navLinks = Array.from(document.querySelectorAll('nav.pills a[href^="#"]'));
+    if (navLinks.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      navLinks.forEach(a => { const el = document.querySelector(a.getAttribute('href')); if (el) obs.observe(el); });
+    }
+
+    // Lightweight Java syntax highlighting (single-pass token regex)
+    const JAVA_TOK = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(var|for|if|else|break|return|class|interface|final|private|public|void|new|try|catch|extends|implements|int|long|double|boolean|volatile)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b(\d+)\b/g;
+    document.querySelectorAll('.code-pane pre').forEach(pre => {
+      const raw = pre.textContent;
+      const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let out = '', last = 0;
+      for (const m of raw.matchAll(JAVA_TOK)) {
+        out += esc(raw.slice(last, m.index));
+        const cls = m[1] ? 'tok-cmt' : m[2] ? 'tok-str' : m[3] ? 'tok-kw' : m[4] ? 'tok-type' : 'tok-num';
+        out += `<span class="${cls}">${esc(m[0])}</span>`;
+        last = m.index + m[0].length;
+      }
+      pre.innerHTML = out + esc(raw.slice(last));
+    });
+
+    document.querySelectorAll('.copy-code-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const pre = btn.closest('.code-pane')?.querySelector('pre');
+        if (!pre) return;
+        await navigator.clipboard?.writeText(pre.textContent);
+        btn.textContent = 'Copied'; btn.classList.add('is-copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 1500);
+      });
+    });
+
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+
+    const themeBtn = document.getElementById('themeBtn');
+    if (saved.theme) {
+      document.documentElement.setAttribute('data-theme', saved.theme);
+      if (themeBtn) themeBtn.textContent = saved.theme === 'dark' ? 'Light' : 'Dark';
+    }
+    themeBtn?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+      saved.theme = next; persist();
+    });
+
+    document.querySelectorAll('.mcq-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const opt = e.target.closest('.mcq-opt');
+        if (!opt) return;
+        card.querySelectorAll('.mcq-opt').forEach(o => o.classList.remove('is-correct', 'is-wrong'));
+        const ok = opt.hasAttribute('data-correct');
+        opt.classList.add(ok ? 'is-correct' : 'is-wrong');
+        const fb = card.querySelector('.mcq-feedback');
+        if (fb) fb.textContent = (ok ? 'Correct: ' : 'Try again: ') + (opt.dataset.why || '');
+      });
+    });
+
+    const milestones = Array.from(document.querySelectorAll('.milestone-item input[type="checkbox"]'));
+    const mStat = document.getElementById('milestoneStat');
+    saved.milestones = saved.milestones || {};
+
+    const syncMilestones = () => {
+      let totalDone = 0;
+      const stageCounts = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0], 5: [0, 0], 6: [0, 0] };
+      milestones.forEach(cb => {
+        cb.closest('.milestone-item').classList.toggle('is-done', cb.checked);
+        const s = cb.dataset.stage;
+        if (stageCounts[s]) { stageCounts[s][1]++; if (cb.checked) stageCounts[s][0]++; }
+        if (cb.checked) totalDone++;
+      });
+      if (mStat) mStat.textContent = `${totalDone} / ${milestones.length} completed`;
+      Object.entries(stageCounts).forEach(([s, [done, tot]]) => {
+        document.querySelectorAll(`[data-stage-badge="${s}"]`).forEach(el => {
+          el.textContent = `${done} / ${tot}`;
+        });
+      });
+    };
+
+    milestones.forEach((cb, i) => {
+      cb.checked = !!saved.milestones[i];
+      cb.addEventListener('change', () => { saved.milestones[i] = cb.checked; persist(); syncMilestones(); });
+    });
+    document.getElementById('resetMilestonesBtn')?.addEventListener('click', () => {
+      milestones.forEach(cb => cb.checked = false);
+      saved.milestones = {}; persist(); syncMilestones();
+    });
+    syncMilestones();
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        const pass = chip.dataset.pass;
+        document.querySelectorAll('.stage-card').forEach(card => {
+          card.hidden = pass !== 'all' && card.dataset.pass !== pass;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
