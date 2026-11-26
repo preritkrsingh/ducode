@@ -18,9 +18,9 @@ Adapt section labels and visuals to the subject—never force software jargon on
 
 | Domain | Replace "Concrete Trace" With | Best SVG Visual Types | Extra UI Support |
 |---|---|---|---|
-| **Math / Physics / ML** | **Worked Numerical Example** (step-by-step substitution) | Flowchart, Line/Scatter, Layer Stack | Use `.math-block` & `.frac` for clean equations |
-| **History / Law / Medicine** | **Primary Case / Timeline Event** | Timeline, Sequence, Fishbone, Swimlane | Cause → Effect → Precedent tables |
-| **Languages (incl. RTL)** | **Sentence / Root Breakdown** | Tree, Steps, Nested | Set `dir="rtl" lang="ar"` (or `ur`/`he`) on `<html>`; use logical CSS (`border-inline-start`) |
+| **Math / Physics / ML** | **Worked Numerical Example** (step-by-step substitution) | Flowchart, Steps, Layer Stack | Use `.math-block` & `.frac` for clean equations |
+| **History / Law / Medicine** | **Primary Case / Timeline Event** | Timeline, Sequence, Fishbone | Cause → Effect → Precedent tables |
+| **Languages (incl. RTL)** | **Sentence / Root Breakdown** | Tree, Steps, Nested | Set `dir="rtl" lang="ar"` (or `ur`/`he`) on `<html>`; use logical CSS (`padding-inline-start`) |
 
 ---
 

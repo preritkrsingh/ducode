@@ -53,8 +53,8 @@ Never open with an abstract formula, formal definition, or full API signature. A
 
 - **Active Recall (Testing Effect — Roediger & Karpicke):** Passive re-reading creates an *illusion of competence*. Every page MUST end with interactive `<details>` flashcards where the learner must retrieve the answer before revealing it.
 - **Generation Effect:** Prompting the learner to *produce* an answer (even a wrong guess) before seeing the solution strengthens encoding. Use "Predict the Output" / "Fill the Step" prompts.
-- **Spaced Repetition & Atomic Cards:** Write each flashcard so it tests **one atomic fact or decision rule** (not a 5-part essay), making it ready for Day 1 / Day 3 / Day 7 / Day 30 review or Anki export.
-- **Interleaving:** In the flashcard deck, include a **Shuffle / Interleave** control so learners practice discriminating between different concept types rather than answering 5 identical questions in a row.
+- **Spaced Repetition & Atomic Cards:** Write each flashcard so it tests **one atomic fact or decision rule** (not a 5-part essay), making it ready for Day 1 / Day 3 / Day 7 / Day 30 review.
+- **Interleaving:** Mix different concept types across flashcards and MCQs so learners practice discriminating between rules rather than answering 5 identical questions in a row.
 - **Mnemonics & Rules of Thumb:** Close major sections with a sticky 1-line **Rule of Thumb** or mnemonic anchor (e.g., *"Stack = Plates (LIFO); Queue = Line (FIFO)"*).
 
 ---

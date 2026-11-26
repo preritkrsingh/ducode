@@ -42,7 +42,7 @@ Before writing any `<svg>` in a learning page:
 - **Typography inside SVG:**
   - Node names: `Inter, system-ui, sans-serif`, `12px`, weight `600`
   - Sublabels (ports, types, commands): `IBM Plex Mono, monospace`, `9px`, weight `400`
-  - Eyebrow / type tags: `IBM Plex Mono, monospace`, `7–8px`, weight `500`, uppercase, tracked `0.18em`
+  - Eyebrow / type tags: `IBM Plex Mono, monospace`, `9px`, weight `500`, sentence case, tracked `0.02em`
   - Arrow labels: `IBM Plex Mono, monospace`, `8px`, uppercase, ≤ 14 chars
   - Editorial callouts: `Newsreader, Georgia, serif`, `italic`, `14px`
   - **Never** use JetBrains Mono. **Never** use `box-shadow` or `drop-shadow` filters. **Never** use `rx > 10` on boxes (`rx="6"` for nodes, `rx="2"` for rectangular type tags).
@@ -70,7 +70,7 @@ Every diagram must sit inside `.diagram-frame` (`overflow-x: auto`) and obey the
     <svg role="img"
          aria-labelledby="topic-flow-title topic-flow-desc"
          viewBox="0 0 760 320"
-         style="min-width: 760px; width: 100%; height: auto; display: block;">
+         style="width: 100%; height: auto; display: block;">
       <title id="topic-flow-title">Short Diagram Title (<= 60 chars)</title>
       <desc id="topic-flow-desc">One-sentence summary of what the diagram shows.</desc>
       <defs></defs>

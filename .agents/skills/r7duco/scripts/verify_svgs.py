@@ -11,6 +11,8 @@ from pathlib import Path
 
 SVG_RE = re.compile(r"<svg\b[^>]*>.*?</svg>", re.DOTALL | re.IGNORECASE)
 TRANSLATE_RE = re.compile(r"translate\(\s*([+-]?\d+(?:\.\d+)?)(?:[\s,]+([+-]?\d+(?:\.\d+)?))?\s*\)")
+PATH_CMD_RE = re.compile(r"([MLHVQCTSAZmlhvqctsaz])([^MLHVQCTSAZmlhvqctsaz]*)")
+NUM_RE = re.compile(r"[+-]?\d+(?:\.\d+)?")
 
 
 @dataclass
@@ -49,14 +51,38 @@ def _parse_translate(el: ET.Element) -> tuple[float, float]:
     return float(m.group(1)), float(m.group(2) or 0.0)
 
 
+def _check_path_orthogonal(d: str, has_marker: bool) -> str | None:
+    if not has_marker:
+        return None
+    cx, cy = 0.0, 0.0
+    for cmd, raw_args in PATH_CMD_RE.findall(d):
+        nums = [float(n) for n in NUM_RE.findall(raw_args)]
+        if cmd == "M" and len(nums) >= 2:
+            cx, cy = nums[0], nums[1]
+        elif cmd == "H" and nums:
+            cx = nums[-1]
+        elif cmd == "V" and nums:
+            cy = nums[-1]
+        elif cmd == "L" and len(nums) >= 2:
+            nx, ny = nums[-2], nums[-1]
+            if abs(nx - cx) > 2 and abs(ny - cy) > 2:
+                return f"Diagonal <path> L segment ({cx:.0f},{cy:.0f})->({nx:.0f},{ny:.0f}); use orthogonal elbow."
+            cx, cy = nx, ny
+        elif cmd == "Q" and len(nums) >= 4:
+            cx, cy = nums[-2], nums[-1]
+    return None
+
+
 def check_svg(svg_text: str) -> list[str]:
     findings: list[str] = []
-    # Strip HTML entities that ElementTree doesn't predefine
     cleaned = re.sub(r"&(?!amp;|lt;|gt;|quot;|apos;|#)\w+;", " ", svg_text)
     try:
         root = ET.fromstring(cleaned)
     except ET.ParseError as exc:
         return [f"XML parse error: {exc}"]
+
+    if "min-width" in root.attrib.get("style", "").lower():
+        findings.append("SVG uses inline min-width; use width: 100%; height: auto; to avoid horizontal overflow.")
 
     vb_raw = root.attrib.get("viewBox", "")
     parts = [float(p) for p in re.split(r"[\s,]+", vb_raw.strip()) if p]
@@ -81,7 +107,6 @@ def check_svg(svg_text: str) -> list[str]:
                 y = cy + _num(el.attrib.get("y"))
                 if x < vx - 1 or y < vy - 1 or x + w > vx + vw + 1 or y + h > vy + vh + 1:
                     findings.append(f"rect ({x:.0f},{y:.0f} {w:.0f}x{h:.0f}) clips outside viewBox ({vx:.0f},{vy:.0f},{vw:.0f},{vh:.0f}).")
-                # Check stroked node boxes (skip opaque paper mask rects with stroke="none")
                 rx = _num(el.attrib.get("rx"))
                 stroke = el.attrib.get("stroke", "none")
                 if stroke != "none" and 48 <= w <= vw * 0.65 and 24 <= h <= vh * 0.45 and rx >= 4 and "dashed" not in el.attrib.get("stroke-dasharray", ""):
@@ -90,15 +115,23 @@ def check_svg(svg_text: str) -> list[str]:
                 x1, y1 = cx + _num(el.attrib.get("x1")), cy + _num(el.attrib.get("y1"))
                 x2, y2 = cx + _num(el.attrib.get("x2")), cy + _num(el.attrib.get("y2"))
                 if abs(x1 - x2) > 2 and abs(y1 - y2) > 2:
-                    # Allow short tick/axis/radar lines only if no arrow marker is attached
                     if "marker-end" in el.attrib or "marker-start" in el.attrib:
                         findings.append(f"Diagonal connector line ({x1:.0f},{y1:.0f})->({x2:.0f},{y2:.0f}); use orthogonal elbow.")
+            elif t == "path":
+                err = _check_path_orthogonal(el.attrib.get("d", ""), "marker-end" in el.attrib or "marker-start" in el.attrib)
+                if err:
+                    findings.append(err)
             elif t == "text":
                 tx = cx + _num(el.attrib.get("x"))
                 ty = cy + _num(el.attrib.get("y"))
-                if tx < vx - 2 or tx > vx + vw + 2 or ty < vy - 2 or ty > vy + vh + 2:
-                    txt = (el.text or "").strip()[:24]
-                    findings.append(f"text '{txt}' at ({tx:.0f},{ty:.0f}) sits outside viewBox.")
+                txt = (el.text or "").strip()
+                fs = _num(el.attrib.get("font-size"), 11.0)
+                est_w = len(txt) * fs * 0.56
+                anchor = el.attrib.get("text-anchor", "start")
+                left_x = tx - est_w / 2 if anchor == "middle" else (tx - est_w if anchor == "end" else tx)
+                right_x = left_x + est_w
+                if left_x < vx - 2 or right_x > vx + vw + 2 or ty < vy - 2 or ty > vy + vh + 2:
+                    findings.append(f"text '{txt[:24]}' at ({tx:.0f},{ty:.0f}) overflows viewBox.")
 
         for child in el:
             walk(child, cx, cy, in_defs)

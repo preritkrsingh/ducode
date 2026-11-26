@@ -48,7 +48,7 @@ Inline SVGs **never** hardcode `#f5f5f5` or `#bf4520`. They inherit directly fro
 
 ## 4. Interactive Components & Craft Contract
 
-- **Sticky Topbar:** `2px` progress bar, `IntersectionObserver` Scroll-Spy pills, Theme Light/Dark toggle, and Print button.
-- **Auto-Injected Code Copy:** Every `<pre>` gets a top-right `Copy` button with `Copied` feedback.
+- **Code Panes & Syntax Tokens:** Use `.code-pane` + `--code-bg` / `--code-fg` and `.tok-kw`, `.tok-type`, `.tok-str`, `.tok-num`, `.tok-cmt` calibrated per theme, with inline `Copy` buttons.
+- **Sticky Topbar:** `2px` `transform: scaleX(...)` progress bar, `IntersectionObserver` Scroll-Spy pills, Theme Light/Dark toggle (`aria-pressed`), and Print button.
 - **Persistence (`localStorage`):** Saves Light/Dark mode, Flashcard mastery, and Roadmap milestones.
-- **Editorial Craft:** Strict `4px` grid, nested radii (`12px` / `8px` / `6px`), sentence case everywhere, weights `400`–`500`, `tabular-nums`, no `<em>` emphasis, no emojis in UI, and `:focus-visible` outlines.
+- **Editorial Craft:** Strict `4px` grid, nested radii (`12px` / `8px` / `4px`), sentence case everywhere, weights `400`–`500`, `tabular-nums`, no `<em>` emphasis, no emojis in UI, `prefers-reduced-motion`, and `:focus-visible` outlines.

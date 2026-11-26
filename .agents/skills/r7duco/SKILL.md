@@ -64,7 +64,7 @@ SKILL.md (Step 0 Ask Gate + Mode Router)
 
 1. **Run Step 0 (Adaptive Ask Gate)** if Mode, Level, Goal, or Theme is missing.
 2. **Load Only What You Need:** Read the **1 Mode file** + its **Shared Foundation files** + `references/diagram-types.md`.
-3. **Assemble:** Start from [html-boilerplate.html](references/html-boilerplate.html) and write a single self-contained `.html` file (`110%` root scale, `1400px` canvas, `72ch` prose, serif headings, borderless `.badge`s, Botanical palette, compact `footer.site-footer`).
+3. **Assemble:** Start from [html-boilerplate.html](references/html-boilerplate.html) and write a single self-contained `.html` file (`creation/<topic-slug>.html` by default unless the user specifies a path; `18px` root scale, `1360px` canvas, `72ch` prose, serif headings, borderless `.badge`s, Botanical palette, compact `footer.site-footer`).
 4. **Verify Before Finishing:**
    - [ ] Run `python3 .agents/skills/r7duco/scripts/verify_svgs.py <output.html>` (`0 finding(s)`).
    - [ ] Craft check: sentence-case labels, no `<em>` emphasis, no emojis in UI, `4px`-grid spacing, `tabular-nums` on tables/counters.
