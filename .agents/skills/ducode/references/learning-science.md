@@ -1,6 +1,6 @@
 # Learning Science & Fast-Comprehension Playbook
 
-Apply these evidence-based cognitive science and instructional design principles to every `r7duco` HTML page.
+Apply these evidence-based cognitive science and instructional design principles to every `ducode` HTML page.
 
 ---
 

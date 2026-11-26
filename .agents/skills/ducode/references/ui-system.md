@@ -1,6 +1,6 @@
 # UI System — 70-20-10 Botanical Study Kit
 
-`r7duco` uses a **70-20-10 visual hierarchy** (`70%` glare-free canvas, `20%` structural surfaces, `10%` 5-cue semantic accents) paired with **5 calibrated Botanical Themes** (each supporting Light & Dark mode) and unified **Diagram + UI CSS tokens**.
+`ducode` uses a **70-20-10 visual hierarchy** (`70%` glare-free canvas, `20%` structural surfaces, `10%` 5-cue semantic accents) paired with **5 calibrated Botanical Themes** (each supporting Light & Dark mode) and unified **Diagram + UI CSS tokens**.
 
 ---
 

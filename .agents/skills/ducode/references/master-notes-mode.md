@@ -1,6 +1,6 @@
 # Master Notes Mode — Cornell + Zettelkasten Knowledge Base
 
-Use this reference when building **Master Notes** HTML pages (comprehensive, exam/production-ready, single-source-of-truth study notes) with `r7duco`.
+Use this reference when building **Master Notes** HTML pages (comprehensive, exam/production-ready, single-source-of-truth study notes) with `ducode`.
 
 ---
 

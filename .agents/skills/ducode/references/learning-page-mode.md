@@ -42,4 +42,4 @@ Follow this exact flow from fastest-to-grasp down to active recall:
    - **5–8 Atomic Flashcards** (`.flashcard` `<details>`) with `Got It` / `Review Again` (`localStorage`-persisted), keeping the recall section clean without an extra deck toolbar.
 
 7. **One-Screen Cheat Sheet (`#cheatsheet`) & Compact Footer (`footer.site-footer`)**
-   - High-density printable summary (`@media print` ready) + slim single-row footer (`Topic · r7duco` | `Back to top ↑`).
+   - High-density printable summary (`@media print` ready) + slim single-row footer (`Topic · ducode` | `Back to top ↑`).

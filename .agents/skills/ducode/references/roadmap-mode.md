@@ -1,6 +1,6 @@
 # Roadmap Mode — Deep Dependency-Driven Learning Path Builder
 
-Use this reference when building a **Learning Roadmap** HTML page with `r7duco`. Never produce a shallow "bullet-list syllabus"—every stage must give the learner enough concrete depth, code/mental-model contrast, and interview-grade internals to actually *learn and verify* each step.
+Use this reference when building a **Learning Roadmap** HTML page with `ducode`. Never produce a shallow "bullet-list syllabus"—every stage must give the learner enough concrete depth, code/mental-model contrast, and interview-grade internals to actually *learn and verify* each step.
 
 ---
 

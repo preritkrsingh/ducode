@@ -1,6 +1,6 @@
-# Editorial Diagram Types (`r7duco` Spec)
+# Editorial Diagram Types (`ducode` Spec)
 
-Every SVG in `r7duco` uses Botanical CSS tokens (`var(--svg-paper)`, `var(--svg-paper-2)`, `var(--svg-ink)`, `var(--svg-muted)`, `var(--svg-soft)`, `var(--svg-rule)`, `var(--svg-accent)`, `var(--svg-accent-tint)`, `var(--svg-link)`), a `4px` coordinate grid, `rx="6"` on node boxes, and orthogonal elbow connectors (`r=8`, min `r=6`):
+Every SVG in `ducode` uses Botanical CSS tokens (`var(--svg-paper)`, `var(--svg-paper-2)`, `var(--svg-ink)`, `var(--svg-muted)`, `var(--svg-soft)`, `var(--svg-rule)`, `var(--svg-accent)`, `var(--svg-accent-tint)`, `var(--svg-link)`), a `4px` coordinate grid, `rx="6"` on node boxes, and orthogonal elbow connectors (`r=8`, min `r=6`):
 
 ```
 Horizontal -> Vertical -> Horizontal elbow:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify inline SVG geometry in r7duco HTML files (stdlib-only)."""
+"""Verify inline SVG geometry in ducode HTML files (stdlib-only)."""
 
 from __future__ import annotations
 

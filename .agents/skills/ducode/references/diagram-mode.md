@@ -19,4 +19,4 @@ Use this specification when the user wants a pure visual explainer (single-diagr
    - Include a 1-line **"What to notice"** `figcaption`.
 3. **Optional Key Takeaways Table (3 rows max):**
    - `Component / Step | Role | Key Constraint` — only if a quick legend/summary table adds clarity.
-4. **Compact Footer (`footer.site-footer`)** + verify with `python3 .agents/skills/r7duco/scripts/verify_svgs.py <output.html>`.
+4. **Compact Footer (`footer.site-footer`)** + verify with `python3 .agents/skills/ducode/scripts/verify_svgs.py <output.html>`.

@@ -1,8 +1,8 @@
-# r7duco
+# ducode
 
 **Turn any topic into a self-contained, interactive HTML learning artifact — with verified editorial SVG diagrams, active-recall decks, and zero external dependencies.**
 
-`r7duco` is an open [Agent Skill](https://agentskills.io/) for AI coding agents (Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI). Instead of dumping walls of markdown that you forget in ten minutes, it builds a single offline-ready `.html` study guide engineered around cognitive science.
+`ducode` is an open [Agent Skill](https://agentskills.io/) for AI coding agents (Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI). Instead of dumping walls of markdown that you forget in ten minutes, it builds a single offline-ready `.html` study guide engineered around cognitive science.
 
 ---
 
@@ -45,7 +45,7 @@ Every theme follows a **70-20-10 visual hierarchy** (`70%` glare-free canvas, `2
 
 ## 19 Built-In Diagram Types
 
-`r7duco` includes native specifications for **19 editorial SVG types** (never Mermaid or ASCII boxes):
+`ducode` includes native specifications for **19 editorial SVG types** (never Mermaid or ASCII boxes):
 
 - **Systems & Flow:** Architecture, Architecture Delta, Flowchart, Sequence, State Machine, Steps / Pipeline, Data Flow, Layer Stack, Loop
 - **Hierarchy & Models:** Tree, Nested, Dependency Graph, ER / Data Model
@@ -60,37 +60,37 @@ Every theme follows a **70-20-10 visual hierarchy** (`70%` glare-free canvas, `2
 ```bash
 git clone https://github.com/preritkrsingh/r7duco.git /tmp/r7duco
 mkdir -p ~/.agents/skills
-cp -r /tmp/r7duco/.agents/skills/r7duco ~/.agents/skills/r7duco
+cp -r /tmp/r7duco/.agents/skills/ducode ~/.agents/skills/ducode
 rm -rf /tmp/r7duco
 ```
 
 ### Project-Level Install
 
-Copy `.agents/skills/r7duco/` into any repository's `.agents/skills/` folder so everyone who clones your project gets it automatically.
+Copy `.agents/skills/ducode/` into any repository's `.agents/skills/` folder so everyone who clones your project gets it automatically.
 
 ---
 
 ## Usage
 
-Ask your AI agent naturally — `r7duco` will ask up to 4 quick setup questions (Mode, Level, Goal, Theme) if you didn't specify them, then generate and verify your HTML file:
+Ask your AI agent naturally — `ducode` will ask up to 4 quick setup questions (Mode, Level, Goal, Theme) if you didn't specify them, then generate and verify your HTML file:
 
 ```text
-Use r7duco to teach me TCP vs UDP
+Use ducode to teach me TCP vs UDP
 ```
 ```text
-Use r7duco to build a roadmap for mastering Java (Beginner, Twilight Thyme)
+Use ducode to build a roadmap for mastering Java (Beginner, Twilight Thyme)
 ```
 ```text
-Use r7duco to create master notes on SQL indexing and query plans
+Use ducode to create master notes on SQL indexing and query plans
 ```
 ```text
-Use r7duco to draw a state machine diagram for HTTP/2 stream lifecycles
+Use ducode to draw a state machine diagram for HTTP/2 stream lifecycles
 ```
 
 ### Verify Any Generated HTML File
 
 ```bash
-python3 .agents/skills/r7duco/scripts/verify_svgs.py path/to/output.html
+python3 .agents/skills/ducode/scripts/verify_svgs.py path/to/output.html
 ```
 
 ---
@@ -98,7 +98,7 @@ python3 .agents/skills/r7duco/scripts/verify_svgs.py path/to/output.html
 ## Repository Structure
 
 ```text
-.agents/skills/r7duco/
+.agents/skills/ducode/
 ├── SKILL.md                        # Step 0 Ask Gate + Mode Router
 ├── references/
 │   ├── learning-page-mode.md       # 7-stage Visual Learning Page spec
